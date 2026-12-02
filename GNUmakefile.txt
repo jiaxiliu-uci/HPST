@@ -1,0 +1,47 @@
+#
+# $Id: GNUmakefile,v 1.0 2025-12-23 PST Exp $
+#
+
+PACKAGE     := PST
+LIB_TYPE    := shared
+LIB         := lib$(PACKAGE)
+
+LIBCXXFILES := $(wildcard *.cxx)
+JOBFILES    := $(wildcard *.fcl)
+
+override CPPFLAGS += -I$(LIBTORCH_INC) \
+                     -I$(OPENCV_INC) \
+                     -I$(GMF_LOG_INC) \
+                     -I$(EIGEN_INC)
+
+LIBLINK     := -L$(SRT_PRIVATE_CONTEXT)/lib/$(SRT_SUBDIR) \
+               -L$(SRT_PUBLIC_CONTEXT)/lib/$(SRT_SUBDIR) \
+               -l$(PACKAGE)
+
+########################################################################
+include SoftRelTools/standard.mk
+include SoftRelTools/arch_spec_nutools.mk
+include SoftRelTools/arch_spec_art.mk
+include SoftRelTools/arch_spec_root.mk
+include SoftRelTools/arch_spec_novadaq.mk
+include SoftRelTools/arch_spec_novadb.mk
+include SoftRelTools/arch_spec_boost.mk
+
+override LIBLIBS += \
+$(LOADLIBES) \
+-lart_root_io_TFileService_service \
+-L$(SRT_PRIVATE_CONTEXT)/lib/$(SRT_SUBDIR) \
+-L$(SRT_PUBLIC_CONTEXT)/lib/$(SRT_SUBDIR) \
+-L$(NUTOOLS_LIB) \
+-ltorchscatter \
+-ltorchcluster \
+-lRecoBase \
+-lGeometry -lGeometry_service -lGeometryObjects \
+-lCalibrator \
+-lCVNFunc \
+-lnusimdata_SimulationBase \
+-lUtilities \
+-L$(LIBTORCH_LIB)  -ltorch_cpu  -lc10 -lPyTorchHandler
+
+
+all: $(LIB)

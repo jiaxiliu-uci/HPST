@@ -1,0 +1,16 @@
+BEGIN_PROLOG
+
+pst_reco:
+{
+  module_type: "PST"
+  ModelPath: "/exp/nova/app/users/jiaxiliu/root/"
+  ModelName: "hpst_fixnew_last.torchscript"
+  InputSliceLabel: "slicer"
+  InputPixelMap: "cvnmap"
+  VertexLabel: "elasticarmshs"
+  InstanceName3D: "PSTProng3D"
+  InstanceName2D: "PSTProng2D"
+  UseGeV: true
+}
+
+END_PROLOG

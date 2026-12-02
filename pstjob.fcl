@@ -1,0 +1,58 @@
+#include "services.fcl"
+#include "BackTracker.fcl"
+#include "CalHit.fcl"
+#include "Slicer4D.fcl"
+#include "MultiHoughT.fcl"
+#include "ElasticArmsHS.fcl"
+#include "PST.fcl"
+
+process_name: PSTJob  
+
+services:
+{
+
+  RandomNumberGenerator: {} 
+  @table::standard_services
+  
+}
+
+
+source:
+{
+  module_type: RootInput
+  maxEvents:   -1       
+}
+
+
+outputs:
+{
+  out1:
+  {
+    module_type: RootOutput
+    fileName:    "pst_reco_output.root" 
+    fastCloning: false
+
+  }
+}
+
+physics:
+{
+
+  producers:
+  {
+
+    pstrecon: @local::pst_reco
+  }
+    
+  filters:   {}
+  analyzers: {}
+
+
+  reco_path: [ pstrecon ]
+
+
+  stream1:       [ out1 ]
+  trigger_paths: [ reco_path ] 
+  end_paths:     [ stream1 ]
+}
+
